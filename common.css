@@ -1,0 +1,107 @@
+/* 세 시안 공통: 현재 site/index.html의 색·글꼴을 그대로 옮김 */
+:root{
+  --paper:#fff;--paper-2:#f5f6f8;--ink:#232933;--ink-2:#454d5a;--mute:#5a6270;
+  --indigo:#2c4a78;--indigo-hi:#22406d;--indigo-wash:rgba(44,74,120,.10);
+  --line:rgba(35,41,51,.10);--line-2:rgba(35,41,51,.18);
+  --serif:"Noto Serif KR",serif;--sans:"Noto Sans KR",system-ui,sans-serif;
+  --ease:cubic-bezier(.2,.7,.2,1);--nav:56px;--pad:48px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--nav) + 24px)}
+body{background:var(--paper);color:var(--ink);font:400 17px/1.8 var(--serif);word-break:keep-all;overflow-wrap:break-word;-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}
+img{display:block;max-width:100%}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-align:inherit}
+a{color:inherit;text-decoration:none}
+ul,ol{list-style:none}
+:focus-visible{outline:2px solid var(--indigo);outline-offset:3px;border-radius:2px}
+.ico{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+b{font-weight:600;color:var(--ink)}
+i{font-style:italic}
+.gl{color:var(--mute);font-size:.9em}
+a.ln{color:var(--indigo);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.26em;text-decoration-color:rgba(44,74,120,.4);transition:text-decoration-color .2s var(--ease)}
+a.ln:hover{text-decoration-color:var(--indigo)}
+.lead{font-weight:500;color:var(--ink)}
+.prose p+p{margin-top:1em}
+.mute{color:var(--mute)}
+.sans{font-family:var(--sans)}
+
+/* 나라 도장: 羅 麗 濟 唐 倭 */
+.seal{display:inline-grid;place-items:center;width:28px;height:28px;flex:none;background:var(--indigo);color:#fff;font:500 15px/1 var(--serif);border-radius:3px}
+.seal.o{background:none;color:var(--indigo);box-shadow:inset 0 0 0 1px var(--indigo)}
+.seal.s{width:20px;height:20px;font-size:12px;border-radius:2px}
+
+/* 펼치기 버튼 */
+.more{display:inline-flex;align-items:center;gap:6px;min-height:36px;font:500 14px/1 var(--sans);color:var(--indigo);border-radius:3px;transition:color .2s var(--ease)}
+.more:hover{color:var(--indigo-hi)}
+.more .ico{transition:transform .25s var(--ease)}
+.more[aria-expanded="true"] .ico{transform:rotate(180deg)}
+.fold[hidden]{display:none}
+.fold{animation:fold .3s var(--ease)}
+@keyframes fold{from{opacity:0;transform:translateY(-4px)}}
+
+/* 키-값 사실 목록: 항목마다 가는 줄, 항목명과 내용 사이는 넓게 */
+.facts{display:grid;grid-template-columns:auto minmax(0,1fr);font:400 14.5px/1.6 var(--sans);border-bottom:1px solid var(--line)}
+.facts dt,.facts dd{padding:8px 0;border-top:1px solid var(--line)}
+.facts dt{min-width:5.5em;padding-right:40px;color:var(--mute);font-weight:500;white-space:nowrap}
+.facts dd{color:var(--ink)}
+
+/* 나라 거르기 칩 */
+.chips{display:flex;flex-wrap:wrap;gap:4px}
+.chips button{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 12px;font:400 14px/1 var(--sans);color:var(--ink-2);border-radius:3px;box-shadow:inset 0 0 0 1px var(--line-2);transition:background-color .2s var(--ease),color .2s var(--ease)}
+.chips button:hover{background:var(--indigo-wash)}
+.chips button[aria-pressed="true"]{background:var(--indigo);color:#fff;box-shadow:none}
+.chips .n{font-size:12px;opacity:.75}
+
+/* 배경 문양: 흰 바탕 위 연한 단색. 1 연화문 수막새, 2 구름문, 3 당초문 */
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:url(img/bg-1-5.svg) right -200px bottom -200px/600px no-repeat,url(img/bg-1-5.svg) left -220px top 96px/440px no-repeat}
+
+/* 지도 */
+.mapart{position:relative;aspect-ratio:3/2;user-select:none}
+.mapart>img{width:100%;height:100%;border-radius:4px;-webkit-user-drag:none}
+.terr{position:absolute;transform:translate(-50%,-50%);display:flex;align-items:baseline;gap:6px;padding:4px 8px;background:rgba(255,255,255,.78);border-radius:3px;pointer-events:none;color:var(--ink-2);transition:color .25s var(--ease),opacity .25s var(--ease),background-color .25s var(--ease)}
+.terr .h{font:500 20px/1 var(--serif)}
+.terr .k{font:400 12px/1 var(--sans)}
+.terr.on{color:#fff;background:var(--indigo)}
+.mapart.dim .terr:not(.on){opacity:.35}
+.pt{position:absolute;display:flex;align-items:center;gap:4px;font:500 13px/1 var(--sans);color:var(--ink);white-space:nowrap;z-index:1;transition:opacity .25s var(--ease)}
+.pt::after{content:"";position:absolute;inset:-8px -4px}
+.pt .d{display:grid;place-items:center;width:18px;height:18px;background:var(--indigo);color:#fff;font:500 11px/1 var(--serif);border-radius:2px;box-shadow:0 0 0 2px rgba(255,255,255,.9)}
+.pt .t{padding:3px 6px;background:rgba(255,255,255,.92);border-radius:3px;transition:background-color .2s var(--ease),color .2s var(--ease)}
+.pt:hover .t{background:var(--paper)}
+.pt[aria-pressed="true"]{z-index:2}
+.pt[aria-pressed="true"] .t{background:var(--indigo);color:#fff}
+.pt.r{transform:translate(-9px,-50%)}
+.pt.l{flex-direction:row-reverse;transform:translate(calc(-100% + 9px),-50%)}
+.pt.t-{flex-direction:column-reverse;transform:translate(-50%,calc(-100% + 9px))}
+.pt.b{flex-direction:column;transform:translate(-50%,-9px)}
+.pt:focus-visible{outline:none}
+.pt:focus-visible .t{outline:2px solid var(--indigo);outline-offset:2px}
+.mapart.dim .pt:not(.on){opacity:.3}
+.tip{position:absolute;z-index:5;width:240px;padding:10px 12px;background:var(--paper);border-radius:4px;box-shadow:0 0 0 1px var(--line-2);font:400 13.5px/1.6 var(--sans);color:var(--ink-2);pointer-events:none}
+.tip[hidden]{display:none}
+.tip .tn{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--mute)}
+.tip b{display:block;margin:2px 0;font:500 16px/1.4 var(--serif)}
+.legend{display:flex;flex-wrap:wrap;gap:2px}
+.legend button{display:inline-flex;align-items:center;gap:6px;min-height:32px;padding:0 8px;font:400 13px/1 var(--sans);color:var(--ink-2);border-radius:3px;transition:background-color .2s var(--ease)}
+.legend button:hover{background:var(--indigo-wash)}
+.legend button[aria-pressed="true"]{background:var(--indigo-wash);color:var(--indigo)}
+
+/* 성격 칸: 사용자가 비워 둔 곳. 이름표만 남기고 조용히 둔다 */
+.trait{display:flex;align-items:baseline;gap:16px;font:400 13px/1.6 var(--sans);color:var(--mute)}
+.trait span:last-child{flex:0 0 64px;border-bottom:1px dotted var(--line-2);height:1em}
+
+.hit{animation:hit 1.6s var(--ease)}
+@keyframes hit{0%,30%{background-color:var(--indigo-wash)}100%{background-color:transparent}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.fold,.hit{animation:none}}
+
+/* 나라 색: 네임카드의 붓자국 색과 같게 */
+[data-k="羅"],.terr[data-n="신라"]{--nc:#8a671c}
+[data-k="麗"],.terr[data-n="고구려"]{--nc:#2b4170}
+[data-k="濟"],.terr[data-n="백제"]{--nc:#8c2b33}
+[data-k="唐"],.terr[data-n="당"]{--nc:#94501d}
+[data-k="倭"],.terr[data-n="왜"]{--nc:#1f5c52}
+.seal[data-k],.pt[data-k] .d{background:var(--nc)}
+.pt[data-k][aria-pressed="true"] .t,.terr.on{background:var(--nc)}
+.terr .h{color:var(--nc)}
+.terr.on .h{color:#fff}
